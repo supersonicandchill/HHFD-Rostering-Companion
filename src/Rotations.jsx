@@ -117,7 +117,7 @@ export function RotationsTab({ roster, stations, rotations, setRotations, anchor
   return (
     <div style={{ padding: 14, maxWidth: 900 }}>
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
-        <SectionTitle sub="Each rotation is one position (like “Ladder 23 Tillerman”) handed from crew to crew on a repeating cycle. Build it by dragging names from the roster. For 24/24/24, one crew per shift, set the cycle to 3 days.">
+        <SectionTitle sub="Each rotation is one position (like “Ladder 23 Tillerman”) handed from crew to crew on a repeating cycle. Build it by dragging names from the roster. Hand-off every 3 days = one full 24/24/24 cycle; 1 day = every shift day; 7 = weekly.">
           🔄 Crew Rotations
         </SectionTitle>
         <div style={{ display: "flex", gap: 8 }}>
@@ -276,7 +276,7 @@ function RotationEditor({ rotation, roster, stations, anchor, onSave, onClose })
           <div>
             <label style={base.lbl}>Hand-off every (days)</label>
             <input style={{ ...base.input, width: 110 }} type="number" min={1} max={30} value={shiftDays} onChange={(e) => setShiftDays(e.target.value)} />
-            <div style={{ fontSize: 10, color: C.textSub, marginTop: 3 }}>3 = 24/24/24 · 7 = weekly</div>
+            <div style={{ fontSize: 10, color: C.textSub, marginTop: 3 }}>1 = every shift day · 3 = every full 24/24/24 cycle · 7 = weekly</div>
           </div>
           <div>
             <label style={base.lbl}>Crew #1 starts</label>

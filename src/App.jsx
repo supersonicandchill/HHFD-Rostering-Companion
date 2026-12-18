@@ -9,6 +9,7 @@ import { TodayTab, PlannerTab } from "./Tabs.jsx";
 import { RosterTab } from "./RosterTab.jsx";
 import { StationsTab } from "./Apparatus.jsx";
 import { SettingsTab } from "./Settings.jsx";
+import { HelpButton } from "./Help.jsx";
 import { RotationsTab, DEFAULT_ROTATIONS } from "./Rotations.jsx";
 import UnderTheHood from "./Hood.jsx";
 import ImportWizard from "./ImportWizard.jsx";
@@ -49,6 +50,7 @@ export default function App() {
   return (
     <div>
       <GlobalStyles />
+      {!activeUnit && <HelpButton tab="start" />}
       {!activeUnit
         ? <UnitSelector logo={getLogoSync()} onSelect={(u) => { save("hhfd_active_unit", u); setActiveUnit(u); }} />
         : <AppShell key={activeUnit} unitKey={activeUnit} logoTick={logoTick} bumpLogo={() => setLogoTick((t) => t + 1)}
@@ -140,6 +142,7 @@ function AppShell({ unitKey, onSwitchUnit, logoTick, bumpLogo }) {
         </div>
       )}
 
+      <HelpButton tab={tab} />
       <div style={{ display: tab === "today" ? "block" : "none" }}>
         <TodayTab roster={roster} stations={stations} dayState={todayState} onChange={setToday} anchor={anchor} setAnchor={setAnchor}
           duties={duties} thresholds={thresholds} weeklyDuties={weeklyDuties} rotations={rotations} />
