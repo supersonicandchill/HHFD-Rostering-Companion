@@ -20,7 +20,20 @@ export default defineConfig({
           { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
       },
-      workbox: { globPatterns: ["**/*.{js,css,html,png,svg,ico,webmanifest,pdf}"], maximumFileSizeToCacheInBytes: 6_000_000, navigateFallback: "index.html" },
+      // The app shell is precached (small, so the first install is fast on station Wi-Fi or cellular).
+      // The two big, rarely used files (the spreadsheet reader and the help PDFs) are cached the first time
+      // they are used instead, then work offline. rangeRequests lets iOS Safari open a cached PDF.
+      workbox: {
+        globPatterns: ["**/*.{js,css,html,png,svg,ico,webmanifest}"],
+        globIgnores: ["**/exceljs*.js"],
+        maximumFileSizeToCacheInBytes: 2_000_000,
+        navigateFallback: "index.html",
+        runtimeCaching: [{
+          urlPattern: ({ url }) => /\.pdf$/i.test(url.pathname) || /\/assets\/exceljs[^/]*\.js$/.test(url.pathname),
+          handler: "CacheFirst",
+          options: { cacheName: "hhfd-heavy-files", rangeRequests: true, cacheableResponse: { statuses: [200] }, expiration: { maxEntries: 8 } },
+        }],
+      },
     }),
   ],
   build: { chunkSizeWarningLimit: 1500 },

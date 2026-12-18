@@ -21,4 +21,5 @@ One online copy of the roster, rotations and each unit's board, with a view pass
 - Setup file: `docs/shared-setup.sql` (run once in a free Supabase project's SQL Editor after changing the two passcode lines; never commit real passcodes).
 - The app only stores the project URL, the public (publishable) key and the passcode on each device. Never use the secret key.
 - Names and badge numbers then live in that project, not in this repo.
-- The sync code was tested against a stand-in for Supabase's REST layer running this SQL on a real Postgres engine. It has not yet been run against a real Supabase project.
+- Tested two ways: against a stand-in for Supabase's REST layer running this SQL on a real Postgres engine, and (2026-12-18) against the real Supabase project: an empty device loaded the shared copy through a view-only link, a wrong passcode was refused, a view-only write was refused, and direct table access was refused. Not tested: a real iPad, iPhone or Android device.
+- Install size: the app shell (about 0.5 MB) is cached on first visit. The help PDFs and the spreadsheet reader are cached the first time they are used, then work offline.
