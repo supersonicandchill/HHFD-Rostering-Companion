@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { CERT_DEFS, RANKS, DEFAULT_RULES, DEFAULT_ABSENCES, withRankCerts, uid } from "./lib/core.js";
+import { SyncPanel } from "./Sync.jsx";
 import { buildExport, downloadJSON, parseBackup, applyBackup, wipeAll } from "./lib/backup.js";
 import { setCustomLogo, clearCustomLogo, hasCustomLogo, getLogoSync } from "./lib/logo.js";
 import { C, Btn, base, SectionTitle, Modal, Confirm } from "./ui.jsx";
@@ -182,7 +183,11 @@ export default function UnderTheHood({ rules, setRules, stations, setStations, t
       </Card>
 
       <Card>
-        <SectionTitle sub="Everything is stored on THIS device only. To move it to another device, export from one and import on the other.">Data</SectionTitle>
+        <SyncPanel flash={flash} onDownloadSnapshot={() => { downloadJSON(buildExport("full"), `HHFD-snapshot-${stamp}.json`); flash("Downloaded. Save it in your OneDrive folder. It has names and badge numbers."); }} />
+      </Card>
+
+      <Card>
+        <SectionTitle sub="Without shared data, everything is stored on THIS device only. To move it to another device, export from one and import on the other.">Data</SectionTitle>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 10 }}>
           <Btn variant="primary" onClick={() => { downloadJSON(buildExport("settings"), `HHFD-roster-and-settings-${stamp}.json`); flash("Downloaded. This file has names and badge numbers. Share it only with people who should have them."); }}>⬇ Export roster + settings</Btn>
           <Btn variant="secondary" onClick={() => { downloadJSON(buildExport("full"), `HHFD-full-backup-${stamp}.json`); flash("Downloaded the full backup."); }}>⬇ Full backup (incl. day boards)</Btn>

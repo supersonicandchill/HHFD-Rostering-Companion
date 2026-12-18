@@ -6,7 +6,7 @@
 //   • Rank is the text prefix of the name cell: Captain, LT, FFIC, FF/PM, FF/EMT, FF, BC.
 //   • "(1)", "(2)", "(3)" = vacancy markers. Alone on a row = an open position.
 //     Next to a name = that person is a projected vacancy.
-//   • Rows above the unit row (Captain Radford etc.) are headquarters people.
+//   • Rows above the unit row (a captain, chiefs, etc.) are headquarters people.
 // Font colors are NOT needed: unit comes from the column block, so a missing or odd
 // color can never put someone in the wrong unit.
 
@@ -79,7 +79,7 @@ export function parseShiftWorksheet(ws) {
     return { people, vacancies, ignored, warnings };
   }
 
-  // 2) rows above: headquarters people (Captain Radford, chiefs)
+  // 2) rows above: headquarters people (a captain, chiefs)
   for (let r = 1; r < unitRow; r++) {
     const t = cellText(ws.getRow(r), 1);
     if (!t) continue;

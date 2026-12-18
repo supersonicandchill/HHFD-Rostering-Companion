@@ -1,6 +1,7 @@
 // Backup / share. Only keys that start with "hhfd_v3_" are ever read or written here.
 // "settings" = roster + rules + apparatus + duties (what you hand to another device).
 // "full"     = everything, including each unit's day board and planner.
+import { markDirty } from "./sync.js";
 const P = "hhfd_v3_";
 export const SHARE_KEYS = ["roster","stations","thresholds","duties","weekly","rules","absences","vacancies","anchor","rotations"].map((k) => P + k);
 const allV3Keys = () => { const out = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(P)) out.push(k); } return out; };
@@ -27,5 +28,9 @@ export function parseBackup(text) {
 }
 export function applyBackup(b) {
   b.keys.forEach((k) => localStorage.setItem(k, JSON.stringify(b.data[k])));
+  markDirty(b.keys.map((k) => k.slice(P.length))); // if sharing is on, an imported backup is sent to the shared copy
 }
-export function wipeAll() { allV3Keys().forEach((k) => localStorage.removeItem(k)); }
+export function wipeAll() {
+  allV3Keys().forEach((k) => localStorage.removeItem(k));
+  ["hhfd_sync_cfg", "hhfd_sync_revs", "hhfd_sync_dirty", "hhfd_sync_role"].forEach((k) => localStorage.removeItem(k)); // erasing also disconnects sharing
+}

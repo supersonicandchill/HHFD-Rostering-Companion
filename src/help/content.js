@@ -47,17 +47,18 @@ export const SECTIONS = [
     quick: ["Planner shows the month. Tap a day to build that day's board.", "📋 Copy Previous copies the last planned day forward."],
     full: [
       "The Planner is a month calendar colored by shift unit. Tap a day to open its board, then use the same Auto-fill, drag and print tools as Today.",
-      "Copy Previous copies an earlier planned day onto the day you have open. Dots on a day show active crew rotations.",
+      "Copy Previous copies an earlier planned day onto the day you have open.",
       "⚙ Shift Calendar fixes the calendar if it is ever off: pick any date and which unit works it.",
     ],
   },
   {
-    id: "rotations", part: "daily", tabs: ["rotations"], title: "Rotations", shot: "rotations", cap: "1 New Rotation · 2 Preview the next days · 3 Print",
-    quick: ["A rotation is one position handed from crew to crew on a cycle.", "+ New Rotation, then drag names from the roster into the order.", "Preview shows the next days. 🖨 Print makes a one-page sheet."],
+    id: "rotations", part: "daily", tabs: ["rotations"], title: "Rotations", shot: "rotations", cap: "1 Setup · 2 Seats from the apparatus · 3 Crew dragged from the roster · 4 Schedule",
+    quick: ["Pick seats from an apparatus, drag people in from the roster. Crew count must equal seat count.", "Everyone moves one seat each row. Copy Table, Export CSV or Print.", "→ Board puts one row onto the board. Nothing else touches the board."],
     full: [
-      "A rotation tracks one position (for example Ladder 23 Tillerman) across several crews. Set how many days each crew holds it (1 = every shift day, 3 = every full 24/24/24 cycle, 7 = weekly) and the date crew #1 starts.",
-      "Build the order by dragging names from the roster list on the left into the rotation, or tap a name to add it. Drag the grip handle or use the arrows to reorder. Drop a name onto an existing crew to link that person.",
-      "Today and the Planner show who is up from each rotation. Rotations are separate from Auto-fill and never change the board.",
+      "The scheduler works like a Latin square: the seats run across the top, the days run down, and every row each person moves one seat. It needs the same number of people as seats.",
+      "Add seats from any apparatus (for example Engine 22 gives Officer/FFIC, Operator and Firefighter) or type your own. Drag the grip or use the arrows to reorder. Drag names from the roster into the crew box, or tap a name to add it.",
+      "Cycle length is how many rows to show. Days between rows: 1 = every calendar day, 3 = one row per full 24/24/24 cycle. A warning mark in a cell means that person does not hold the cert the seat asks for. It is only a heads-up.",
+      "Copy Table and Export CSV give you the schedule for other programs. Print makes a one-page sheet. → Board on a row loads that day's people into their seats on this unit's board after you confirm. Rotations are otherwise a reference and never change the board.",
     ],
   },
   {
@@ -71,7 +72,7 @@ export const SECTIONS = [
   },
   {
     id: "setup", part: "admin", tabs: ["start"], title: "First-time setup", shot: null,
-    quick: ["Open the link. Add it to your home screen (Share, then Add to Home Screen; on Android use the browser menu, Install app).", "Load your roster file: Under the Hood, Data, import.", "Each device keeps its own copy of the data."],
+    quick: ["Open the link. Add it to your home screen (Share, then Add to Home Screen; on Android use the browser menu, Install app).", "Load your roster file: Under the Hood, Data, import.", "Each device keeps its own copy unless you turn on Shared data (see Share across devices)."],
     full: [
       "The first visit needs internet. After that the app also works with no signal.",
       "To install: on iPhone or iPad in Safari, tap Share, then Add to Home Screen. On Android in Chrome, open the menu and choose Install app.",
@@ -114,21 +115,29 @@ export const SECTIONS = [
     ],
   },
   {
-    id: "backup", part: "admin", tabs: ["hood"], title: "Back up and restore", shot: null,
-    quick: ["Under the Hood, Data: Export roster and settings, or Full backup.", "Import backup restores it, on this device or another.", "Clearing browser data erases the device's copy. Export now and then."],
+    id: "share", part: "admin", tabs: ["hood"], title: "Share across devices (live)", shot: null,
+    quick: ["Under the Hood, Shared data: one online copy every device sees and edits.", "Two passcodes (view, edit). Copy join link to add a device.", "Free projects pause after about a week of no use. Press Resume in the dashboard."],
     full: [
-      "Everything is stored in this browser on this device only. There is no live sync. Changing one device does not change another.",
-      "Export roster and settings makes a file you can load on another device. Full backup also includes the day boards and planner.",
-      "Clearing the browser's site data erases the device's copy. Keep a recent backup somewhere that isn't the same device.",
+      "One person sets this up once: create a free project at supabase.com, open its SQL Editor, paste docs/shared-setup.sql from this app's repository, change the two passcode lines (12+ characters, different) and run it. Copy the Project URL and the publishable key (never the secret key) from the project's API settings.",
+      "In the app: Under the Hood, Shared data. Enter the URL, key and edit passcode, Connect, then Upload this device's data. For each other device press Copy join link (type the passcode to put in it) and send it. A link holds a passcode, so treat it like a key.",
+      "Edits reach other devices in about 20 seconds. If two people change the same item, whoever saved first wins and the other is told. View-only devices can look, print and copy but not save. With no signal, changes wait on the device and send later.",
+      "The roster, badges and boards then live on that online service. Free projects pause after about a week of low use; open the project and press Resume. Save a snapshot to your OneDrive now and then.",
+    ],
+  },
+  {
+    id: "backup", part: "admin", tabs: ["hood"], title: "Back up and restore", shot: null,
+    quick: ["Under the Hood, Data: Export roster and settings, or Full backup. Import restores it.", "Clearing browser data erases the device's copy."],
+    full: [
+      "Without Shared data, everything is stored in this browser on this device only. Export roster and settings makes a file for another device. Full backup also includes the day boards and planner. Import restores either.",
+      "Clearing the browser's site data erases the device's copy, so keep a recent backup somewhere else.",
     ],
   },
   {
     id: "trouble", part: "admin", tabs: ["start", "today", "planner", "roster", "rotations", "stations", "settings", "hood"], title: "If something looks wrong", shot: null,
-    quick: ["Red banner about saving: storage is full or blocked (private browsing). Export a backup and use a normal window.", "After an update, close and reopen the app once or twice.", "A seat refuses someone: check its required cert and their certs."],
+    quick: ["Red saving banner: storage is full or blocked. Export a backup, use a normal window.", "After an update, close and reopen the app twice.", "A seat refuses someone: check its required cert."],
     full: [
-      "A red banner saying the device could not save means the browser's storage is full or blocked, often by private browsing. Export a backup and switch to a normal window.",
-      "After an update, close and reopen the app once or twice so it loads the newest version.",
-      "If a seat will not take a person, open the seat's required cert under Under the Hood and the person's certs on the Roster.",
+      "A red banner saying the device could not save means the browser's storage is full or blocked, often by private browsing. Export a backup and switch to a normal window. After an update, close and reopen the app once or twice.",
+      "If a seat will not take a person, check the seat's required cert under Under the Hood and the person's certs on the Roster.",
     ],
   },
 ];

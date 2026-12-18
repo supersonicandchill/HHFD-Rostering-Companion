@@ -4,7 +4,6 @@ import { CERT_DEFS, UNIT_DEFS, RANKS, RULES, ABSENCE_DEFS, unitDef, absenceDef, 
 import { C, Btn, base, SectionTitle, CertChips, UnitBadge, AbsenceBadge, Modal, Confirm, FilterPill, NotesPanel, RecurringDutiesPanel } from "./ui.jsx";
 
 import DayBoard from "./DayBoard.jsx";
-import { DayRotationPanel, getCrewMemberForDate } from "./Rotations.jsx";
 function CalibrateCard({ onSet }) {
   const today = todayStr();
   return (
@@ -24,7 +23,7 @@ function CalibrateCard({ onSet }) {
   );
 }
 
-function TodayTab({ roster, stations, dayState, onChange, anchor, duties, thresholds, weeklyDuties, setAnchor, rotations }) {
+function TodayTab({ roster, stations, dayState, onChange, anchor, duties, thresholds, weeklyDuties, setAnchor }) {
   const today = todayStr();
   if(!anchor) return <div style={{padding:14}}><CalibrateCard onSet={setAnchor}/></div>;
   const shiftUnit = getShiftUnit(anchor, today);
@@ -42,7 +41,6 @@ function TodayTab({ roster, stations, dayState, onChange, anchor, duties, thresh
             {n} on duty {ok?"✓":"⚠"}</span>; })()}
         {shiftUD&&<UnitBadge unitKey={shiftUnit}/>}
       </div>
-      <DayRotationPanel rotations={rotations} roster={roster} stations={stations} date={today}/>
       <DayBoard roster={roster} stations={stations} dayState={dayState} onChange={onChange}
         shiftUnitKey={shiftUnit} duties={duties} thresholds={thresholds} weeklyDuties={weeklyDuties}/>
     </div>
@@ -52,7 +50,7 @@ function TodayTab({ roster, stations, dayState, onChange, anchor, duties, thresh
 // ════════════════════════════════════════════════════════════════════════════
 // PLANNER TAB
 // ════════════════════════════════════════════════════════════════════════════
-function PlannerTab({ roster, stations, plannerDays, setPlannerDays, anchor, setAnchor, duties, thresholds, weeklyDuties, rotations }) {
+function PlannerTab({ roster, stations, plannerDays, setPlannerDays, anchor, setAnchor, duties, thresholds, weeklyDuties }) {
   const now = new Date();
   const [viewYear,  setViewYear]  = useState(now.getFullYear());
   const [viewMonth, setViewMonth] = useState(now.getMonth());
@@ -137,14 +135,6 @@ function PlannerTab({ roster, stations, plannerDays, setPlannerDays, anchor, set
                   ? <span style={{fontSize:10,fontWeight:700,color:countOK?C.green:C.amber}}>{ds.onDuty.length} on duty</span>
                   : <span style={{fontSize:10,color:C.textMuted}}>tap to plan</span>}
                 {hasNotes && <span style={{fontSize:9,color:C.accentHov}}>📝</span>}
-                {rotations && rotations.length > 0 && (
-                  <div style={{display:"flex",gap:2,flexWrap:"wrap",justifyContent:"center"}}>
-                    {rotations.map(rot=>getCrewMemberForDate(rot, day.date) ? (
-                      <span key={rot.id} title={`${rot.name}: ${getCrewMemberForDate(rot, day.date).label}`}
-                        style={{width:6,height:6,borderRadius:"50%",background:rot.color,display:"inline-block",flexShrink:0}}/>
-                    ) : null)}
-                  </div>
-                )}
               </div>
             );
           })}
@@ -180,7 +170,6 @@ function PlannerTab({ roster, stations, plannerDays, setPlannerDays, anchor, set
             </div>
           </div>
           <div style={{flex:1,overflowY:"auto",padding:16}}>
-            <DayRotationPanel rotations={rotations} roster={roster} stations={stations} date={selected}/>
             <DayBoard roster={roster} stations={stations} dayState={selectedDayState}
               onChange={state=>updateDay(selected,state)} shiftUnitKey={selectedUnit}
               compact duties={duties} thresholds={thresholds} weeklyDuties={weeklyDuties}/>
