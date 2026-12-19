@@ -33,6 +33,9 @@ input:focus, textarea:focus, select:focus { border-color:#D4860B !important; box
   .board-grid { grid-template-columns: 1fr !important; }
   .board-right { order: 1; }  /* on phones the apparatus board comes first, the roster list second */
   .board-left  { order: 2; }
+}
+/* Tabs need ~960px beside the status pills; below that the tab row gets its own line */
+@media (max-width: 1200px) {
   .hdr { flex-wrap: wrap !important; padding-top: 8px !important; }
   .hdr-nav { order: 3; flex: 0 0 100% !important; min-width: 0; padding: 2px 0 8px !important; }
 }
